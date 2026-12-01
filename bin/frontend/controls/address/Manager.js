@@ -163,7 +163,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/address/Manager', [
 
             self.getCreateTemplate().then(function (result) {
                 const Form = new Element('form', {
-                    'class': 'quiqqer-frontendUsers-controls-profile-control default-content',
+                    'class': 'quiqqer-frontendUsers-controls-profile-control',
                     html: result,
                     'data-name': 'address-container'
                 });
@@ -291,7 +291,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/address/Manager', [
             self.getDeleteTemplate(addressId).then(function (result) {
 
                 const Form = new Element('form', {
-                    'class': 'quiqqer-frontendUsers-controls-profile-control default-content',
+                    'class': 'quiqqer-frontendUsers-controls-profile-control',
                     html: result,
                     'data-name': 'address-container'
                 });
@@ -398,7 +398,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/address/Manager', [
 
             self.getEditTemplate(addressId).then(function (result) {
                 const Form = new Element('form', {
-                    'class': 'quiqqer-frontendUsers-controls-profile-control default-content',
+                    'class': 'quiqqer-frontendUsers-controls-profile-control',
                     html: result,
                     'data-name': 'address-container'
                 });
