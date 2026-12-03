@@ -287,7 +287,7 @@ class AjaxWorkflowTest extends DatabaseTestCase
         CacheManager::$Config = clone CacheManager::getConfig();
         CacheManager::$Config->setValue('general', 'nocache', 0);
         CacheManager::$Stash = new Pool(new Ephemeral());
-        CacheManager::set('package/quiqqer/frontendUsers/profileCategories/withPackage', [
+        CacheManager::set('quiqqer/package/quiqqer/frontend-users/profileCategories', [
             'user' => [
                 'name' => 'user',
                 'title' => ['quiqqer/frontend-users', 'profile.user.title'],

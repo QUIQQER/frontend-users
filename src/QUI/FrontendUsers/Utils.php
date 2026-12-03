@@ -26,6 +26,8 @@ use function json_decode;
  */
 class Utils
 {
+    private const PROFILE_CATEGORIES_CACHE_KEY = 'quiqqer/package/quiqqer/frontend-users/profileCategories';
+
     /**
      * Return the mandatory template file for a control.
      *
@@ -74,20 +76,26 @@ class Utils
     }
 
     /**
-     * Return all extra profile categories
-     * - search frontend-users.xml
+     * Return the cached profile categories or load them from the installed packages.
      *
      * @return array<string, array<string, mixed>>
      */
     public static function getProfileCategories(): array
     {
-        $cache = 'package/quiqqer/frontendUsers/profileCategories/withPackage';
-
         try {
-            return QUI\Cache\Manager::get($cache);
+            return QUI\Cache\Manager::get(self::PROFILE_CATEGORIES_CACHE_KEY);
         } catch (QUI\Exception) {
+            return self::refreshProfileCategories();
         }
+    }
 
+    /**
+     * Rebuild the category cache from the installed packages' frontend-users.xml files.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function refreshProfileCategories(): array
+    {
         $result = [];
         $packages = self::getFrontendUsersPackages();
         $Engine = QUI::getTemplateManager()->getEngine();
@@ -138,7 +146,7 @@ class Utils
         }
 
         try {
-            QUI\Cache\Manager::set($cache, $result);
+            QUI\Cache\Manager::set(self::PROFILE_CATEGORIES_CACHE_KEY, $result);
         } catch (\Exception $Exception) {
             QUI\System\Log::writeDebugException($Exception);
         }
