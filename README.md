@@ -67,6 +67,8 @@ Available filters are `createDateFrom`, `createDateTo`, `atLeastDaysOld`,
 `atLeastNotLoggedInForDays`, `activeStatus`, `inGroups`, `notInGroups`, and arbitrary
 `attr-<attribute-name>` values. The same filters are available to the configurable cleanup cron.
 
+[Set up the account icon and account menu](docs/account-icon.md)
+
 Installation
 ------------
 The Package Name is: quiqqer/frontend-users

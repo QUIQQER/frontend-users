@@ -37,6 +37,7 @@
         "quiqqer/data-layer": "^2"
     },
     "suggest": {
+        "quiqqer/ai-mcp": "Discover the project setup skill for the frontend account icon",
         "quiqqer/rest": "User registration via REST API"
     },
     "replace": {
