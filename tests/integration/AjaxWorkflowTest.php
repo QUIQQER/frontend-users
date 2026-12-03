@@ -44,6 +44,14 @@ class AjaxWorkflowTest extends DatabaseTestCase
             'email' => 'user@allowed.invalid'
         ]));
 
+        $shortcuts = array_column($this->call('settings/getAccountShortcuts.php'), null, 'id');
+        self::assertTrue($shortcuts['user.address']['default']);
+        self::assertSame('quiqqer/frontend-users', $shortcuts['user.address']['package']);
+        self::assertSame(QUI::getPackage('quiqqer/frontend-users')->getTitle(), $shortcuts['user.address']['packageTitle']);
+        self::assertTrue($shortcuts['user.data']['default']);
+        self::assertSame(QUI::getLocale()->get('quiqqer/frontend-users', 'profilebar.to_profile'), $shortcuts['user.data']['title']);
+        self::assertArrayNotHasKey('user.changepassword', $shortcuts);
+
         $registrars = $this->call('settings/getRegistrars.php');
         $registrarTypes = array_column($registrars, 'type');
         self::assertContains(Registrar::class, $registrarTypes);
@@ -279,7 +287,7 @@ class AjaxWorkflowTest extends DatabaseTestCase
         CacheManager::$Config = clone CacheManager::getConfig();
         CacheManager::$Config->setValue('general', 'nocache', 0);
         CacheManager::$Stash = new Pool(new Ephemeral());
-        CacheManager::set('package/quiqqer/frontendUsers/profileCategories', [
+        CacheManager::set('package/quiqqer/frontendUsers/profileCategories/withPackage', [
             'user' => [
                 'name' => 'user',
                 'title' => ['quiqqer/frontend-users', 'profile.user.title'],

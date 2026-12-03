@@ -29,7 +29,8 @@
     "require": {
         "php": "^8.2",
         "ext-mbstring": "*",
-        "quiqqer/core": "^2.37.0",
+        "quiqqer/core": "^2.41.0",
+        "quiqqer/qui": "^1.16",
         "quiqqer/countries": "^2",
         "quiqqer/verification": "^3",
         "quiqqer/tooltips": "^2",

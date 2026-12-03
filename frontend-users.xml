@@ -11,6 +11,7 @@
                     <!-- User Data -->
                     <settings control="\QUI\FrontendUsers\Controls\Profile\UserData"
                               name="data"
+                              accountshortcut="default"
                               icon="fa fa-user"
                               showinprofilebar="1"
                     >
@@ -22,6 +23,7 @@
                     <!-- Address -->
                     <settings control="\QUI\FrontendUsers\Controls\Profile\Address"
                               name="address"
+                              accountshortcut="default"
                               icon="fa fa-address-card"
                               showinprofilebar="0"
                     >

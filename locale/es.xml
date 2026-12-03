@@ -4,6 +4,15 @@
 <locales>
 
     <groups name="quiqqer/frontend-users" datatype="php,js">
+        <locale name="account.registration.target" context="administration">
+            <es><![CDATA[Página de destino del registro]]></es>
+        </locale>
+        <locale name="account.signIn" context="frontend">
+            <es><![CDATA[Iniciar sesión]]></es>
+        </locale>
+        <locale name="account.shortcuts" context="administration">
+            <es><![CDATA[Accesos directos del menú de cuenta]]></es>
+        </locale>
         <locale name="exception.account_lookup.throttled">
 <es><![CDATA[Demasiadas consultas. Vuelve a intentarlo en 15 minutos. Los datos que has introducido se conservarán.]]></es>
         </locale>
@@ -884,6 +893,75 @@ Marcadores disponibles:
     </groups>
 
     <groups name="quiqqer/frontend-users" datatype="php">
+        <locale name="account.loginHeader">
+            <es><![CDATA[Ventana de acceso del icono de cuenta]]></es>
+        </locale>
+        <locale name="account.loginHeader.description">
+            <es><![CDATA[Los textos se pueden personalizar por idioma. Los campos vacíos usan el texto predeterminado del idioma.]]></es>
+        </locale>
+        <locale name="account.loginHeader.centered">
+            <es><![CDATA[Centrar el logotipo, el título y el texto breve]]></es>
+        </locale>
+        <locale name="account.loginHeader.title">
+            <es><![CDATA[Título]]></es>
+        </locale>
+        <locale name="account.loginHeader.intro">
+            <es><![CDATA[Texto breve bajo el título]]></es>
+        </locale>
+        <locale name="account.projectTab">
+            <es><![CDATA[Cuenta de usuario]]></es>
+        </locale>
+        <locale name="account.settings">
+            <es><![CDATA[Icono de cuenta]]></es>
+        </locale>
+        <locale name="account.settings.description">
+            <es><![CDATA[Estos ajustes solo se aplican si la plantilla utilizada incluye el icono de cuenta de Frontend Users.]]></es>
+        </locale>
+        <locale name="account.registration">
+            <es><![CDATA[Registro desde el icono de cuenta]]></es>
+        </locale>
+        <locale name="account.registration.description">
+            <es><![CDATA[Determina si los visitantes pueden registrarse desde el icono de cuenta y qué página se abre.]]></es>
+        </locale>
+        <locale name="account.registration.auto">
+            <es><![CDATA[Automático]]></es>
+        </locale>
+        <locale name="account.registration.manual">
+            <es><![CDATA[Seleccionar la página manualmente]]></es>
+        </locale>
+        <locale name="account.registration.hidden">
+            <es><![CDATA[Ocultar]]></es>
+        </locale>
+        <locale name="account.registration.target.description">
+            <es><![CDATA[Cada idioma puede tener su propia página, por ejemplo una presentación para particulares y empresas.]]></es>
+        </locale>
+        <locale name="account.registration.placement">
+            <es><![CDATA[Ubicación del enlace de registro]]></es>
+        </locale>
+        <locale name="account.registration.dropdown">
+            <es><![CDATA[En el menú desplegable]]></es>
+        </locale>
+        <locale name="account.registration.dialog">
+            <es><![CDATA[En la ventana de inicio de sesión]]></es>
+        </locale>
+        <locale name="account.registration.style">
+            <es><![CDATA[Presentación del registro]]></es>
+        </locale>
+        <locale name="account.registration.footer">
+            <es><![CDATA[Enlace de texto al pie]]></es>
+        </locale>
+        <locale name="account.registration.button">
+            <es><![CDATA[Botón destacado]]></es>
+        </locale>
+        <locale name="account.shortcuts.description">
+            <es><![CDATA[Los paquetes instalados pueden ofrecer aquí sus propias opciones de menú. El menú de la cuenta muestra las opciones seleccionadas a las que tiene acceso el usuario conectado. Un menú personalizado con opciones disponibles tiene prioridad.]]></es>
+        </locale>
+        <locale name="account.menu">
+            <es><![CDATA[Menú independiente de cuenta]]></es>
+        </locale>
+        <locale name="account.menu.description">
+            <es><![CDATA[Elija los enlaces y su orden para los usuarios conectados. Se añade automáticamente la opción de cerrar sesión.]]></es>
+        </locale>
         <locale name="settings.registration.emailBlacklist">
 <es><![CDATA[Direcciones de correo bloqueadas para el registro]]></es>
         </locale>
@@ -1625,6 +1703,30 @@ El [date] se solicitó eliminar tu cuenta en [host]. Abre el siguiente enlace e 
     </groups>
 
     <groups name="quiqqer/frontend-users" datatype="js">
+        <locale name="account.noAccount" context="frontend">
+            <es><![CDATA[¿Aún no tienes cuenta?]]></es>
+        </locale>
+        <locale name="account.register" context="frontend">
+            <es><![CDATA[Registrarse]]></es>
+        </locale>
+        <locale name="account.createAccount" context="frontend">
+            <es><![CDATA[Crear una cuenta]]></es>
+        </locale>
+        <locale name="account.newHere" context="frontend">
+            <es><![CDATA[¿Primera visita?]]></es>
+        </locale>
+        <locale name="account.loginTitle" context="frontend">
+            <es><![CDATA[Te damos la bienvenida de nuevo]]></es>
+        </locale>
+        <locale name="account.loginIntro" context="frontend">
+            <es><![CDATA[Inicia sesión para continuar.]]></es>
+        </locale>
+        <locale name="account.registrationHint" context="frontend">
+            <es><![CDATA[Abre la página de registro.]]></es>
+        </locale>
+        <locale name="account.menu.unavailable" context="administration">
+            <es><![CDATA[Instale quiqqer/menu para seleccionar un menú independiente.]]></es>
+        </locale>
 
         <locale name="controls.RegistrationSignUp.error.back">
 <es><![CDATA[Volver]]></es>

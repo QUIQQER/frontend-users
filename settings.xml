@@ -826,4 +826,80 @@
         </window>
 
     </settings>
+    <project>
+        <settings>
+            <config>
+                <section name="frontendUsers.account">
+                    <conf name="registrationMode"><type>string</type><defaultvalue>auto</defaultvalue></conf>
+                    <conf name="registrationPlacement"><type>string</type><defaultvalue>dropdown</defaultvalue></conf>
+                    <conf name="registrationStyle"><type>string</type><defaultvalue>footer</defaultvalue></conf>
+                    <conf name="registrationSites"><type>string</type></conf>
+                    <conf name="loginHeaderCentered"><type>bool</type><defaultvalue>0</defaultvalue></conf>
+                    <conf name="loginTitle"><type>string</type></conf>
+                    <conf name="loginIntro"><type>string</type></conf>
+                    <conf name="menuId"><type>string</type></conf>
+                    <conf name="shortcuts"><type>string</type></conf>
+                </section>
+            </config>
+            <window>
+                <categories>
+                    <category name="frontendUsers.account">
+                        <text><locale group="quiqqer/frontend-users" var="account.projectTab"/></text>
+                        <icon>fa fa-user-circle</icon>
+                        <settings title="account" name="account">
+                            <title><locale group="quiqqer/frontend-users" var="account.settings"/></title>
+                            <description><locale group="quiqqer/frontend-users" var="account.settings.description"/></description>
+                            <select conf="frontendUsers.account.registrationMode" data-qui="package/quiqqer/core/bin/QUI/controls/settings/Dependency">
+                                <text><locale group="quiqqer/frontend-users" var="account.registration"/></text>
+                                <description><locale group="quiqqer/frontend-users" var="account.registration.description"/></description>
+                                <option value="auto"><locale group="quiqqer/frontend-users" var="account.registration.auto"/></option>
+                                <option value="manual"><locale group="quiqqer/frontend-users" var="account.registration.manual"/></option>
+                                <option value="hidden"><locale group="quiqqer/frontend-users" var="account.registration.hidden"/></option>
+                            </select>
+                            <input conf="frontendUsers.account.registrationSites" type="text" label="0"
+                                   data-dependency="frontendUsers.account.registrationMode" data-dependency-options="manual"
+                                   data-qui="package/quiqqer/frontend-users/bin/controls/settings/RegistrationSites">
+                                <text><locale group="quiqqer/frontend-users" var="account.registration.target"/></text>
+                                <description><locale group="quiqqer/frontend-users" var="account.registration.target.description"/></description>
+                            </input>
+                            <select conf="frontendUsers.account.registrationPlacement" data-dependency="frontendUsers.account.registrationMode" data-dependency-options="!hidden"
+                                    data-qui="package/quiqqer/frontend-users/bin/controls/settings/RegistrationPlacement">
+                                <text><locale group="quiqqer/frontend-users" var="account.registration.placement"/></text>
+                                <option value="dropdown"><locale group="quiqqer/frontend-users" var="account.registration.dropdown"/></option>
+                                <option value="dialog"><locale group="quiqqer/frontend-users" var="account.registration.dialog"/></option>
+                            </select>
+                            <select conf="frontendUsers.account.registrationStyle" data-dependency="frontendUsers.account.registrationPlacement" data-dependency-options="dialog">
+                                <text><locale group="quiqqer/frontend-users" var="account.registration.style"/></text>
+                                <option value="footer"><locale group="quiqqer/frontend-users" var="account.registration.footer"/></option>
+                                <option value="button"><locale group="quiqqer/frontend-users" var="account.registration.button"/></option>
+                            </select>
+                            <input conf="frontendUsers.account.shortcuts" type="text" label="0"
+                                   data-qui="package/quiqqer/frontend-users/bin/controls/settings/AccountShortcuts">
+                                <text><locale group="quiqqer/frontend-users" var="account.shortcuts"/></text>
+                                <description><locale group="quiqqer/frontend-users" var="account.shortcuts.description"/></description>
+                            </input>
+                            <input conf="frontendUsers.account.menuId" type="text"
+                                   data-qui="package/quiqqer/frontend-users/bin/controls/settings/AccountMenu">
+                                <text><locale group="quiqqer/frontend-users" var="account.menu"/></text>
+                                <description><locale group="quiqqer/frontend-users" var="account.menu.description"/></description>
+                            </input>
+                        </settings>
+                        <settings title="loginHeader" name="loginHeader">
+                            <title><locale group="quiqqer/frontend-users" var="account.loginHeader"/></title>
+                            <description><locale group="quiqqer/frontend-users" var="account.loginHeader.description"/></description>
+                            <input conf="frontendUsers.account.loginHeaderCentered" type="checkbox">
+                                <text><locale group="quiqqer/frontend-users" var="account.loginHeader.centered"/></text>
+                            </input>
+                            <input conf="frontendUsers.account.loginTitle" type="text" data-qui="controls/lang/InputMultiLang">
+                                <text><locale group="quiqqer/frontend-users" var="account.loginHeader.title"/></text>
+                            </input>
+                            <input conf="frontendUsers.account.loginIntro" type="text" data-qui="controls/lang/InputMultiLang">
+                                <text><locale group="quiqqer/frontend-users" var="account.loginHeader.intro"/></text>
+                            </input>
+                        </settings>
+                    </category>
+                </categories>
+            </window>
+        </settings>
+    </project>
 </quiqqer>

@@ -129,6 +129,9 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/login/Login', [
                         },
                         onLoad: () => {
                             this.fireEvent('load', [this]);
+                        },
+                        onLoginCheckError: () => {
+                            this.fireEvent('loginCheckError', [this]);
                         }
                     }
                 }).inject(container);

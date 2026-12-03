@@ -1,174 +1,213 @@
-/**
- * @module package/quiqqer/frontend-users/bin/frontend/controls/Registration
- *
- * @event onSelect [itemName, this]
- * @event onMenuShow [self, MenuElm]
- */
 define('package/quiqqer/frontend-users/bin/frontend/controls/UserIcon', [
-
-    'qui/QUI',
     'qui/controls/Control',
-    'controls/users/LogoutWindow',
+    'qui/controls/menu/Menu',
+    'Locale'
+], function (Control, Menu, Locale) {
+    'use strict';
 
-    'Ajax',
-    'Locale',
+    const legacyControl = Symbol('legacyControl');
 
-    'qui/controls/contextmenu/Menu',
-    'qui/controls/contextmenu/Item',
-    'qui/controls/contextmenu/Separator'
-
-], function (QUI, QUIControl, LogoutWindow, QUIAjax, QUILocale, QUIMenu, QUIMenuItem, QUIMenuSeparator) {
-    "use strict";
+    // Project custom.js exposes named functions, optionally on a namespace.
+    function getCallback(path) {
+        let owner = window;
+        const parts = path.split('.');
+        for (const [index, name] of parts.entries()) {
+            if (!owner || ['constructor', 'prototype', '__proto__'].includes(name) || !Object.hasOwn(owner, name)) {
+                return null;
+            }
+            const value = owner[name];
+            if (index === parts.length - 1) {
+                return typeof value === 'function' ? value.bind(owner) : null;
+            }
+            owner = value;
+        }
+        return null;
+    }
 
     return new Class({
-
-        Extends: QUIControl,
+        Extends: Control,
         Type: 'package/quiqqer/frontend-users/bin/frontend/controls/UserIcon',
 
-        Binds: [
-            '$onImport'
-        ],
-
         options: {
-            menuPosition: 'bottom', // bottom | top
-            showlogout: true // enable logout entry in the menu
+            menuPosition: 'bottom',
+            showlogout: true
         },
 
         initialize: function (options) {
             this.parent(options);
-
             this.addEvents({
-                onImport: this.$onImport
+                onImport: () => this.connect(),
+                onInject: () => this.loadView(),
+                onDestroy: () => {
+                    this.disposed = true;
+                    this.listeners?.abort();
+                    this.legacyItems?.forEach(item => item.destroy());
+                    this.menu?.destroy();
+                }
             });
-
-            this.$Loader = null;
-            this.$Menu = null;
         },
 
-        /**
-         * event: on inject
-         */
-        $onImport: function () {
-            var self = this,
-                Elm = this.getElm(),
-                IconElm = Elm.getElement('.quiqqer-frontendUsers-userIcon-icon');
+        // A server-rendered icon can be ready before an existing template subscribes.
+        addEvent: function (type, listener, internal) {
+            const result = this.parent(type, listener, internal);
+            if (this.ready && (type === 'load' || type === 'onLoad')) {
+                listener.call(this, this);
+            }
+            return result;
+        },
 
-            var corner = 'topRight';
+        // A JS-only injection has no server-rendered trigger to import.
+        loadView: function () {
+            const root = this.getElm();
+            if (root.querySelector('[data-name="account"]')) {
+                this.connect();
+                return;
+            }
+            if (this.loading) { return; }
+            this.loading = true;
+            root.classList.add('quiqqer-frontendUsers-userIcon');
+            require(['Ajax', 'css!package/quiqqer/frontend-users/bin/frontend/controls/UserIcon.css'], Ajax => {
+                if (this.disposed) { return; }
+                const sites = this.getAttribute('registrationSites') || '';
+                Ajax.get('package_quiqqer_frontend-users_ajax_frontend_account_getView', html => {
+                    this.loading = false;
+                    if (this.disposed) { return; }
+                    root.innerHTML = html;
+                    this.connect();
+                }, {
+                    'package': 'quiqqer/frontend-users',
+                    project: JSON.stringify(window.QUIQQER_PROJECT),
+                    registrationSites: typeof sites === 'string' ? sites : JSON.stringify(sites),
+                    onError: () => { this.loading = false; }
+                });
+            }, () => { this.loading = false; });
+        },
 
-            if (this.getAttribute('menuPosition') === 'top') {
-                corner = 'bottomRight';
+        connect: function () {
+            const button = this.getElm().querySelector('[data-name="account"]');
+            if (!button || this.button === button) { return; }
+            this.button = button;
+            this.listeners = new AbortController();
+            const restore = () => button.focus({preventScroll: true});
+            const menuOptions = {
+                label: button.getAttribute('aria-label'),
+                menuClass: ['quiqqer-account-menu', button.dataset.menuClass || this.getAttribute('menuClass')]
+                    .filter(Boolean).join(' '),
+                placement: this.getAttribute('menuPosition')
+            };
+            if (!button.dataset.items) {
+                const dropdown = button.getAttribute('aria-haspopup') === 'menu';
+                const openLogin = () => {
+                    if (this.loginOpen) { return; }
+                    this.loginOpen = true;
+                    require(['package/quiqqer/frontend-users/bin/frontend/controls/login/Window'], Login => {
+                        if (!button.isConnected) { this.loginOpen = false; return; }
+                        new Login({
+                            accountDialog: true,
+                            loginHeaderCentered: button.hasAttribute('data-login-header-centered'),
+                            loginTitle: button.dataset.loginTitle,
+                            loginIntro: button.dataset.loginIntro,
+                            autoresize: true,
+                            titleCloseButton: false,
+                            resizable: false,
+                            maxHeight: false,
+                            maxWidth: 420,
+                            closeButtonText: Locale.get('quiqqer/core', 'close'),
+                            registrationUrl: dropdown ? '' : button.dataset.registrationUrl,
+                            registrationStyle: button.dataset.registrationStyle,
+                            events: {
+                                onSuccess: () => window.location.reload(),
+                                onClose: () => { this.loginOpen = false; restore(); }
+                            }
+                        }).open();
+                    }, () => { this.loginOpen = false; restore(); });
+                };
+                if (dropdown) {
+                    const translate = key => Locale.get('quiqqer/frontend-users', 'account.' + key);
+                    this.menu = new Menu(menuOptions);
+                    this.menu.addItem({
+                        label: translate('signIn'),
+                        className: 'btn btn-primary quiqqer-account__login',
+                        opensDialog: true,
+                        onSelect: openLogin
+                    });
+                    this.menu.addItem({
+                        label: translate('register'),
+                        companion: translate('noAccount'),
+                        className: 'quiqqer-account__register qui-popover__text-link',
+                        href: button.dataset.registrationUrl
+                    });
+                    this.menu.bind(button);
+                } else {
+                    button.addEventListener('click', openLogin, {signal: this.listeners.signal});
+                }
+                return;
             }
 
-            this.$Menu = new QUIMenu({
-                corner: corner,
-                events: {
-                    onBlur: function (ProfileMenu) {
-                        ProfileMenu.hide();
+            const definitions = JSON.parse(button.dataset.items);
+            const logout = definitions.find(item => item.action === 'logout');
+            this.menu = new Menu({
+                ...menuOptions,
+                header: this.getElm().querySelector('template[data-name="account-header"]'),
+                onBeforeOpen: items => {
+                    for (const item of items.entries) {
+                        if (item[legacyControl]) {
+                            item.disabled = !!item[legacyControl].isDisabled?.();
+                        }
+                        if (item.callback) {
+                            const callback = getCallback(item.callback);
+                            item.disabled = !callback;
+                            item.onSelect = (_item, event) => callback?.(event);
+                        }
                     }
-                }
-            });
-
-            this.$getCategories().then(function (categories) {
-                var c, i, clen, items, Cat;
-
-                var menuClick = function (Item) {
-                    if (Item.getAttribute('url')) {
-                        window.location = Item.getAttribute('url');
+                    button.dispatchEvent(new CustomEvent('quiqqer-account-menu', {bubbles: true, detail: items}));
+                    for (const item of items.entries) {
+                        if (item.id === 'logout') { item.hidden = true; }
                     }
-
-                    self.fireEvent('select', [Item.getAttribute('settings'), self]);
-                };
-
-                for (i in categories) {
-                    if (!categories.hasOwnProperty(i)) {
-                        continue;
-                    }
-
-                    Cat = categories[i];
-                    items = Cat.items;
-
-                    for (c = 0, clen = items.length; c < clen; c++) {
-                        self.$Menu.appendChild(
-                            new QUIMenuItem({
-                                title: items[c].title,
-                                text: items[c].title,
-                                icon: items[c].icon,
-                                url: items[c].url,
-                                category: Cat.name,
-                                settings: items[c].name,
-                                events: {
-                                    onClick: menuClick
-                                }
-                            })
-                        );
-                    }
-                }
-
-                if (self.getAttribute('showlogout')) {
-                    self.$Menu.appendChild(new QUIMenuSeparator());
-
-                    self.$Menu.appendChild(
-                        new QUIMenuItem({
-                            name: 'profile',
-                            title: QUILocale.get('quiqqer/core', 'logout'),
-                            text: QUILocale.get('quiqqer/core', 'logout'),
-                            icon: 'fa fa-sign-out',
-                            events: {
-                                onClick: function () {
-                                    new LogoutWindow().open();
-                                }
-                            }
+                    if (!logout || !this.getAttribute('showlogout')) { return; }
+                    items.addSeparator();
+                    items.addItem({
+                        ...logout,
+                        opensDialog: true,
+                        onSelect: () => require(['controls/users/LogoutWindow'], Logout => {
+                            if (button.isConnected) { new Logout({events: {onClose: restore}}).open(); }
                         })
-                    );
+                    });
                 }
-
-                self.$Menu.inject(Elm, 'after');
-
-                IconElm.addEvent('click', function (event) {
-                    event.stop();
-
-                    var menuPos = self.getAttribute('menuPosition'),
-                        MenuElm = self.$Menu.getElm();
-
-                    if (menuPos === 'bottom' || !menuPos) {
-                        MenuElm.setStyles({
-                            left: 0,
-                            top: Elm.getSize().y + 10
-                        });
-                    } else {
-                        MenuElm.setStyle('opacity', 0);
-                        self.$Menu.show();
-
-                        MenuElm.setStyles({
-                            left: 0,
-                            top: (MenuElm.getSize().y + 10) * -1
-                        });
-
-                        MenuElm.setStyle('opacity', null);
-                    }
-
-                    self.fireEvent('menuShow', [self, MenuElm]);
-
-                    self.$Menu.show();
-                    self.$Menu.focus();
-                });
-
-                self.fireEvent('load', [self]);
             });
-        },
+            for (const item of definitions) {
+                if (item === logout) { continue; }
+                if (item.setting) {
+                    item.onSelect = () => this.fireEvent('select', [item.setting, this]);
+                }
+                this.menu.addItem(item);
+            }
 
-        /**
-         * Get all categories that are to be shown in the Profile menu
-         *
-         * @return {Promise}
-         */
-        $getCategories: function () {
-            return new Promise(function (resolve, reject) {
-                QUIAjax.get('package_quiqqer_frontend-users_ajax_frontend_profile_getProfileBarCategories', resolve, {
-                    'package': 'quiqqer/frontend-users',
-                    onError: reject
-                });
-            });
+            // Older templates append contextmenu controls during UserIcon's load event.
+            this.legacyItems = [];
+            this.$Menu = this.menu;
+            this.$Menu.appendChild = child => {
+                this.legacyItems.push(child);
+                if (child.getType() === 'qui/controls/contextmenu/Separator') {
+                    this.menu.addSeparator();
+                } else {
+                    this.menu.addItem({
+                        [legacyControl]: child,
+                        label: child.getAttribute('text'),
+                        icon: child.getAttribute('icon'),
+                        onSelect: (_item, event) => {
+                            if (!child.isDisabled?.()) {
+                                child.fireEvent('click', [child, event]);
+                            }
+                        }
+                    });
+                }
+                return this.menu;
+            };
+            this.menu.addEvent('open', () => this.fireEvent('menuShow', [this, this.menu.getElm()]));
+            this.menu.bind(button);
+            this.ready = true;
+            this.fireEvent('load', [this]);
         }
     });
 });
