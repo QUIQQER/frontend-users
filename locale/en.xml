@@ -4,6 +4,15 @@
 <locales>
 
     <groups name="quiqqer/frontend-users" datatype="php,js">
+        <locale name="account.registration.target" context="administration">
+            <en><![CDATA[Registration destination]]></en>
+        </locale>
+        <locale name="account.signIn" context="frontend">
+            <en><![CDATA[Sign in]]></en>
+        </locale>
+        <locale name="account.shortcuts" context="administration">
+            <en><![CDATA[Account menu shortcuts]]></en>
+        </locale>
         <locale name="exception.account_lookup.throttled">
 <en><![CDATA[Too many requests. Please try again in 15 minutes. Your entries are preserved.]]></en>
         </locale>
@@ -950,6 +959,75 @@ Available placeholders:
     </groups>
 
     <groups name="quiqqer/frontend-users" datatype="php">
+        <locale name="account.loginHeader">
+            <en><![CDATA[Account icon login dialog]]></en>
+        </locale>
+        <locale name="account.loginHeader.description">
+            <en><![CDATA[Enter custom texts for each language. Empty fields use the default text for that language.]]></en>
+        </locale>
+        <locale name="account.loginHeader.centered">
+            <en><![CDATA[Center the logo, title and short text]]></en>
+        </locale>
+        <locale name="account.loginHeader.title">
+            <en><![CDATA[Title]]></en>
+        </locale>
+        <locale name="account.loginHeader.intro">
+            <en><![CDATA[Short text below the title]]></en>
+        </locale>
+        <locale name="account.projectTab">
+            <en><![CDATA[User account]]></en>
+        </locale>
+        <locale name="account.settings">
+            <en><![CDATA[Account icon]]></en>
+        </locale>
+        <locale name="account.settings.description">
+            <en><![CDATA[These settings apply only when the active template includes the account icon from Frontend Users.]]></en>
+        </locale>
+        <locale name="account.registration">
+            <en><![CDATA[Registration at the account icon]]></en>
+        </locale>
+        <locale name="account.registration.description">
+            <en><![CDATA[Determines whether guests can register from the account icon and which page opens.]]></en>
+        </locale>
+        <locale name="account.registration.auto">
+            <en><![CDATA[Automatic]]></en>
+        </locale>
+        <locale name="account.registration.manual">
+            <en><![CDATA[Select page manually]]></en>
+        </locale>
+        <locale name="account.registration.hidden">
+            <en><![CDATA[Hide]]></en>
+        </locale>
+        <locale name="account.registration.target.description">
+            <en><![CDATA[Each language can use its own page, such as an overview for private and business customers.]]></en>
+        </locale>
+        <locale name="account.registration.placement">
+            <en><![CDATA[Registration link location]]></en>
+        </locale>
+        <locale name="account.registration.dropdown">
+            <en><![CDATA[In the dropdown]]></en>
+        </locale>
+        <locale name="account.registration.dialog">
+            <en><![CDATA[In the login window]]></en>
+        </locale>
+        <locale name="account.registration.style">
+            <en><![CDATA[Registration appearance]]></en>
+        </locale>
+        <locale name="account.registration.footer">
+            <en><![CDATA[Text link in the footer]]></en>
+        </locale>
+        <locale name="account.registration.button">
+            <en><![CDATA[Prominent button]]></en>
+        </locale>
+        <locale name="account.shortcuts.description">
+            <en><![CDATA[Installed packages can provide their own menu entries here. The account menu shows the selected entries the signed-in user can access. A custom menu with available entries takes precedence.]]></en>
+        </locale>
+        <locale name="account.menu">
+            <en><![CDATA[Independent account menu]]></en>
+        </locale>
+        <locale name="account.menu.description">
+            <en><![CDATA[Select a menu for signed-in users to set the links and their order. Sign out is added automatically.]]></en>
+        </locale>
         <locale name="settings.registration.emailBlacklist">
 <en><![CDATA[Registration email blacklist]]></en>
         </locale>
@@ -1767,6 +1845,30 @@ The deletion of your user account on [host] was requested on [date]. Open the fo
     </groups>
 
     <groups name="quiqqer/frontend-users" datatype="js">
+        <locale name="account.noAccount" context="frontend">
+            <en><![CDATA[No account yet?]]></en>
+        </locale>
+        <locale name="account.register" context="frontend">
+            <en><![CDATA[Register]]></en>
+        </locale>
+        <locale name="account.createAccount" context="frontend">
+            <en><![CDATA[Create account]]></en>
+        </locale>
+        <locale name="account.newHere" context="frontend">
+            <en><![CDATA[New here?]]></en>
+        </locale>
+        <locale name="account.loginTitle" context="frontend">
+            <en><![CDATA[Welcome back]]></en>
+        </locale>
+        <locale name="account.loginIntro" context="frontend">
+            <en><![CDATA[Sign in to continue.]]></en>
+        </locale>
+        <locale name="account.registrationHint" context="frontend">
+            <en><![CDATA[Opens the registration page.]]></en>
+        </locale>
+        <locale name="account.menu.unavailable" context="administration">
+            <en><![CDATA[Install quiqqer/menu to select an independent menu.]]></en>
+        </locale>
 
         <locale name="controls.RegistrationSignUp.error.back">
 <en><![CDATA[Back]]></en>

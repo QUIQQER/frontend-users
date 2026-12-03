@@ -54,7 +54,8 @@ class ProfileBar extends Control
         $Engine->assign([
             'isAuth' => QUI::getUsers()->isAuth($User),
             'UserIcon' => new UserIcon([
-                'User' => $User
+                'User' => $User,
+                'profileBar' => true
             ]),
             'showLogin' => boolval($settings['showLogin']),
             'showRegistration' => boolval($settings['showRegistration']),

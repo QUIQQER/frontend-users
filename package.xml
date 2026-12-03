@@ -66,6 +66,7 @@
         </copyright>
 
         <provider>
+            <mcpSkill src="\QUI\FrontendUsers\MCP\SkillProvider"/>
             <erp src="\QUI\FrontendUsers\ErpProvider"/>
             <registrar src="\QUI\FrontendUsers\Registrars\Email\Registrar"/>
             <rest src="\QUI\FrontendUsers\Rest\Provider"/>

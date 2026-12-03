@@ -264,6 +264,9 @@ abstract class DatabaseTestCase extends TestCase
         Update::importDatabase(OPT_DIR . 'quiqqer/core/database.xml');
         Update::importDatabase(OPT_DIR . 'quiqqer/translator/database.xml');
         Update::importDatabase(OPT_DIR . 'quiqqer/verification/database.xml');
+        if (class_exists(QUI\Menu\Independent\Handler::class)) {
+            Update::importDatabase(OPT_DIR . 'quiqqer/menu/database.xml');
+        }
         Update::importDatabase(dirname(__DIR__, 2) . '/database.xml');
         QUI\FrontendUsers\RegistrationTransaction::setup();
         $this->connection->insert(QUI\Users\Manager::table(), [

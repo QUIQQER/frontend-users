@@ -4,6 +4,15 @@
 <locales>
 
     <groups name="quiqqer/frontend-users" datatype="php,js">
+        <locale name="account.registration.target" context="administration">
+            <de><![CDATA[Zielseite für die Registrierung]]></de>
+        </locale>
+        <locale name="account.signIn" context="frontend">
+            <de><![CDATA[Anmelden]]></de>
+        </locale>
+        <locale name="account.shortcuts" context="administration">
+            <de><![CDATA[Schnellzugriffe im Kontomenü]]></de>
+        </locale>
         <locale name="exception.account_lookup.throttled">
 <de><![CDATA[Zu viele Abfragen. Bitte versuche es in 15 Minuten erneut. Deine Eingaben bleiben erhalten.]]></de>
         </locale>
@@ -966,6 +975,75 @@ Verfügbare Platzhalter:
     </groups>
 
     <groups name="quiqqer/frontend-users" datatype="php">
+        <locale name="account.loginHeader">
+            <de><![CDATA[Loginfenster am Kontosymbol]]></de>
+        </locale>
+        <locale name="account.loginHeader.description">
+            <de><![CDATA[Die Texte lassen sich pro Sprache anpassen. Leere Felder verwenden den jeweiligen Standardtext.]]></de>
+        </locale>
+        <locale name="account.loginHeader.centered">
+            <de><![CDATA[Logo, Titel und Kurztext zentrieren]]></de>
+        </locale>
+        <locale name="account.loginHeader.title">
+            <de><![CDATA[Titel]]></de>
+        </locale>
+        <locale name="account.loginHeader.intro">
+            <de><![CDATA[Kurztext unter dem Titel]]></de>
+        </locale>
+        <locale name="account.projectTab">
+            <de><![CDATA[Benutzerkonto]]></de>
+        </locale>
+        <locale name="account.settings">
+            <de><![CDATA[Kontosymbol]]></de>
+        </locale>
+        <locale name="account.settings.description">
+            <de><![CDATA[Diese Einstellungen wirken sich nur aus, wenn das verwendete Template das Kontosymbol von Frontend Users einbindet.]]></de>
+        </locale>
+        <locale name="account.registration">
+            <de><![CDATA[Registrierung am Kontosymbol]]></de>
+        </locale>
+        <locale name="account.registration.description">
+            <de><![CDATA[Bestimmt, ob Gäste über das Kontosymbol eine Registrierung erreichen und welche Seite sich öffnet.]]></de>
+        </locale>
+        <locale name="account.registration.auto">
+            <de><![CDATA[Automatisch]]></de>
+        </locale>
+        <locale name="account.registration.manual">
+            <de><![CDATA[Seite manuell auswählen]]></de>
+        </locale>
+        <locale name="account.registration.hidden">
+            <de><![CDATA[Ausblenden]]></de>
+        </locale>
+        <locale name="account.registration.target.description">
+            <de><![CDATA[Pro Sprache ist eine frei wählbare Zielseite möglich, etwa eine Übersicht für Privat- und Geschäftskunden.]]></de>
+        </locale>
+        <locale name="account.registration.placement">
+            <de><![CDATA[Anzeigeort des Registrierungslinks]]></de>
+        </locale>
+        <locale name="account.registration.dropdown">
+            <de><![CDATA[Direkt im Dropdown]]></de>
+        </locale>
+        <locale name="account.registration.dialog">
+            <de><![CDATA[Im Loginfenster]]></de>
+        </locale>
+        <locale name="account.registration.style">
+            <de><![CDATA[Darstellung der Registrierung]]></de>
+        </locale>
+        <locale name="account.registration.footer">
+            <de><![CDATA[Textlink im Fußbereich]]></de>
+        </locale>
+        <locale name="account.registration.button">
+            <de><![CDATA[Hervorgehobene Schaltfläche]]></de>
+        </locale>
+        <locale name="account.shortcuts.description">
+            <de><![CDATA[Installierte Pakete können hier eigene Menüpunkte bereitstellen. Im Kontomenü erscheinen die ausgewählten Einträge, auf die das angemeldete Konto Zugriff hat. Ein eigenes Menü mit verfügbaren Einträgen hat Vorrang.]]></de>
+        </locale>
+        <locale name="account.menu">
+            <de><![CDATA[Unabhängiges Menü für das Kontosymbol]]></de>
+        </locale>
+        <locale name="account.menu.description">
+            <de><![CDATA[Das ausgewählte Menü bestimmt die Einträge und ihre Reihenfolge für angemeldete Benutzer. „Abmelden“ erscheint automatisch am Ende.]]></de>
+        </locale>
         <locale name="settings.registration.emailBlacklist">
 <de><![CDATA[Registrierung E-Mail Blacklist]]></de>
         </locale>
@@ -1798,6 +1876,30 @@ Die Löschung Ihres Benutzerkontos auf [host] wurde am [date] beantragt. Öffnen
     </groups>
 
     <groups name="quiqqer/frontend-users" datatype="js">
+        <locale name="account.noAccount" context="frontend">
+            <de><![CDATA[Noch kein Konto?]]></de>
+        </locale>
+        <locale name="account.register" context="frontend">
+            <de><![CDATA[Registrieren]]></de>
+        </locale>
+        <locale name="account.createAccount" context="frontend">
+            <de><![CDATA[Konto erstellen]]></de>
+        </locale>
+        <locale name="account.newHere" context="frontend">
+            <de><![CDATA[Neu hier?]]></de>
+        </locale>
+        <locale name="account.loginTitle" context="frontend">
+            <de><![CDATA[Willkommen zurück]]></de>
+        </locale>
+        <locale name="account.loginIntro" context="frontend">
+            <de><![CDATA[Bitte anmelden, um fortzufahren.]]></de>
+        </locale>
+        <locale name="account.registrationHint" context="frontend">
+            <de><![CDATA[Öffnet die Registrierungsseite.]]></de>
+        </locale>
+        <locale name="account.menu.unavailable" context="administration">
+            <de><![CDATA[Unabhängige Menüs setzen das Paket quiqqer/menu voraus.]]></de>
+        </locale>
 
         <locale name="controls.RegistrationSignUp.error.back">
 <de><![CDATA[Zurück]]></de>
