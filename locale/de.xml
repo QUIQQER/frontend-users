@@ -984,6 +984,9 @@ Verfügbare Platzhalter:
         <locale name="account.loginHeader.centered">
             <de><![CDATA[Logo, Titel und Kurztext zentrieren]]></de>
         </locale>
+        <locale name="account.loginHeader.logoMaxHeight">
+            <de><![CDATA[Maximale Logohöhe (px)]]></de>
+        </locale>
         <locale name="account.loginHeader.title">
             <de><![CDATA[Titel]]></de>
         </locale>

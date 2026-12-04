@@ -105,9 +105,11 @@ class UserIcon extends Control
             'firstLetter' => ''
         ]);
         if (!$authenticated) {
-            $Engine->assign('loginHeaderCentered', (bool)$Project?->getConfig('frontendUsers.account.loginHeaderCentered'));
+            $config = $Project?->getConfig() ?? [];
+            $Engine->assign('loginHeaderCentered', (bool)($config['frontendUsers.account.loginHeaderCentered'] ?? true));
+            $Engine->assign('loginLogoMaxHeight', (int)($config['frontendUsers.account.loginLogoMaxHeight'] ?? 0));
             foreach (['loginTitle', 'loginIntro'] as $field) {
-                $values = json_decode((string)$Project?->getConfig('frontendUsers.account.' . $field), true);
+                $values = json_decode((string)($config['frontendUsers.account.' . $field] ?? ''), true);
                 $text = $values[$Project?->getLang()] ?? null;
                 $Engine->assign($field, is_string($text) ? trim($text) : '');
             }

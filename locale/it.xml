@@ -902,6 +902,9 @@ Segnaposto disponibili:
         <locale name="account.loginHeader.centered">
             <it><![CDATA[Centra il logo, il titolo e il testo breve]]></it>
         </locale>
+        <locale name="account.loginHeader.logoMaxHeight">
+            <it><![CDATA[Altezza massima del logo (px)]]></it>
+        </locale>
         <locale name="account.loginHeader.title">
             <it><![CDATA[Titolo]]></it>
         </locale>

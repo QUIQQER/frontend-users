@@ -105,6 +105,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/UserIcon', [
                         new Login({
                             accountDialog: true,
                             loginHeaderCentered: button.hasAttribute('data-login-header-centered'),
+                            loginLogoMaxHeight: button.dataset.loginLogoMaxHeight,
                             loginTitle: button.dataset.loginTitle,
                             loginIntro: button.dataset.loginIntro,
                             autoresize: true,

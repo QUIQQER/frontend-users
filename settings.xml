@@ -834,7 +834,8 @@
                     <conf name="registrationPlacement"><type>string</type><defaultvalue>dropdown</defaultvalue></conf>
                     <conf name="registrationStyle"><type>string</type><defaultvalue>footer</defaultvalue></conf>
                     <conf name="registrationSites"><type>string</type></conf>
-                    <conf name="loginHeaderCentered"><type>bool</type><defaultvalue>0</defaultvalue></conf>
+                    <conf name="loginHeaderCentered"><type>bool</type><defaultvalue>1</defaultvalue></conf>
+                    <conf name="loginLogoMaxHeight"><type>int</type><defaultvalue>64</defaultvalue></conf>
                     <conf name="loginTitle"><type>string</type></conf>
                     <conf name="loginIntro"><type>string</type></conf>
                     <conf name="menuId"><type>string</type></conf>
@@ -889,6 +890,9 @@
                             <description><locale group="quiqqer/frontend-users" var="account.loginHeader.description"/></description>
                             <input conf="frontendUsers.account.loginHeaderCentered" type="checkbox">
                                 <text><locale group="quiqqer/frontend-users" var="account.loginHeader.centered"/></text>
+                            </input>
+                            <input conf="frontendUsers.account.loginLogoMaxHeight" type="number" min="1" step="1">
+                                <text><locale group="quiqqer/frontend-users" var="account.loginHeader.logoMaxHeight"/></text>
                             </input>
                             <input conf="frontendUsers.account.loginTitle" type="text" data-qui="controls/lang/InputMultiLang">
                                 <text><locale group="quiqqer/frontend-users" var="account.loginHeader.title"/></text>
