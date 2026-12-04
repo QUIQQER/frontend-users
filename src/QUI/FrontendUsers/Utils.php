@@ -26,6 +26,8 @@ use function json_decode;
  */
 class Utils
 {
+    private const PROFILE_CATEGORIES_CACHE_KEY = 'quiqqer/package/quiqqer/frontend-users/profileCategories';
+
     /**
      * Return the mandatory template file for a control.
      *
@@ -74,20 +76,26 @@ class Utils
     }
 
     /**
-     * Return all extra profile categories
-     * - search frontend-users.xml
+     * Return the cached profile categories or load them from the installed packages.
      *
      * @return array<string, array<string, mixed>>
      */
     public static function getProfileCategories(): array
     {
-        $cache = 'package/quiqqer/frontendUsers/profileCategories';
-
         try {
-            return QUI\Cache\Manager::get($cache);
+            return QUI\Cache\Manager::get(self::PROFILE_CATEGORIES_CACHE_KEY);
         } catch (QUI\Exception) {
+            return self::refreshProfileCategories();
         }
+    }
 
+    /**
+     * Rebuild the category cache from the installed packages' frontend-users.xml files.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function refreshProfileCategories(): array
+    {
         $result = [];
         $packages = self::getFrontendUsersPackages();
         $Engine = QUI::getTemplateManager()->getEngine();
@@ -109,6 +117,7 @@ class Utils
                 }
 
                 foreach ($items as $item) {
+                    $item['package'] = $Package->getName();
                     $item['content'] = '';
 
                     if (
@@ -137,7 +146,7 @@ class Utils
         }
 
         try {
-            QUI\Cache\Manager::set($cache, $result);
+            QUI\Cache\Manager::set(self::PROFILE_CATEGORIES_CACHE_KEY, $result);
         } catch (\Exception $Exception) {
             QUI\System\Log::writeDebugException($Exception);
         }
@@ -297,6 +306,119 @@ class Utils
 
             // reindex
             $categories[$key]['items'] = array_values($newItems);
+        }
+
+        return $categories;
+    }
+
+    /**
+     * Profile bar links available to the current session.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function getAvailableProfileBarCategories(?QUI\Projects\Project $Project = null): array
+    {
+        return self::getAvailableProfileCategories($Project, profileBar: true);
+    }
+
+    /**
+     * Profile sections explicitly offered for use as account shortcuts.
+     * @return array<string, array<string, mixed>>
+     */
+    public static function getAccountShortcutCategories(): array
+    {
+        $categories = self::getProfileCategorySettings();
+        foreach ($categories as $key => $category) {
+            $items = [];
+            foreach ($category['items'] as $item) {
+                $mode = $item['accountshortcut'] ?? null;
+                if (in_array($mode, ['default', 'optional'], true)) {
+                    // Keep the stored user.data selection while linking to the profile landing page.
+                    $item['accountProfileRoot'] = $key === 'user' && $item['name'] === 'data'
+                        && $item['package'] === 'quiqqer/frontend-users';
+                    if ($item['accountProfileRoot']) {
+                        $item['title'] = ['quiqqer/frontend-users', 'profilebar.to_profile'];
+                    }
+                    $items[] = $item;
+                }
+            }
+            $categories[$key]['items'] = $items;
+        }
+        return $categories;
+    }
+
+    /**
+     * Resolve the profile links available to this session before rendering the menu.
+     * @return array<string, array<string, mixed>>
+     */
+    public static function getAvailableProfileCategories(?QUI\Projects\Project $Project, bool $profileBar = false): array
+    {
+        $ProfileSite = Handler::getInstance()->getProfileSite($Project);
+        $User = QUI::getUserBySession();
+
+        if (!$ProfileSite || !$ProfileSite->getAttribute('active') || !$ProfileSite->hasPermission('quiqqer.projects.site.view')) {
+            return [];
+        }
+
+        $categories = $profileBar ? self::getProfileBarCategorySettings() : self::getAccountShortcutCategories();
+        $selection = null;
+        if (!$profileBar) {
+            $saved = $ProfileSite->getProject()->getConfig('frontendUsers.account.shortcuts');
+            // An unset value follows package defaults. An explicit [] selects none.
+            if (is_string($saved) && $saved !== '') {
+                $decoded = json_decode($saved, true);
+                $selection = is_array($decoded) ? $decoded : [];
+            }
+        }
+
+        $profileUrl = $ProfileSite->getUrlRewritten();
+        foreach ($categories as $k => $data) {
+            foreach ($data['items'] as $key => $item) {
+                if (!$profileBar) {
+                    $selected = $selection === null
+                        ? $item['accountshortcut'] === 'default'
+                        : in_array($data['name'] . '.' . $item['name'], $selection, true);
+                    if (!$selected) {
+                        unset($categories[$k]['items'][$key]);
+                        continue;
+                    }
+                }
+                if (!$profileBar && $item['accountProfileRoot']) {
+                    $categories[$k]['items'][$key]['url'] = $profileUrl;
+                } elseif (self::hasPermissionToViewCategory($data['name'], $item['name'])) {
+                    $categories[$k]['items'][$key]['url'] = rtrim($profileUrl, '/') . '/' . $data['name'] . '/' . $item['name'];
+                } else {
+                    unset($categories[$k]['items'][$key]);
+                }
+            }
+        }
+
+        $categories = self::loadTranslationForCategories($categories);
+
+        // Check if "go to profile" button is added
+        if ($profileBar && QUI::getUsers()->isUser($User) && !($User instanceof QUI\Users\Nobody)) {
+            try {
+                if (
+                    !empty($categories['user'])
+                    && !empty(Handler::getInstance()->getProfileBarSettings()['showToProfile'])
+                ) {
+                    array_unshift($categories['user']['items'], [
+                        'name' => 'toprofile',
+                        'title' => QUI::getLocale()->get(
+                            'quiqqer/frontend-users',
+                            'profilebar.to_profile'
+                        ),
+                        'index' => 0,
+                        'icon' => 'fa fa-user',
+                        'control' => false,
+                        'showinprofilebar' => true,
+                        'content' => false,
+                        'url' => $ProfileSite->getUrlRewritten()
+                    ]);
+                }
+            } catch (\Exception $Exception) {
+                QUI\System\Log::writeException($Exception);
+            }
         }
 
         return $categories;

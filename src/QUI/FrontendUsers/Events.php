@@ -405,14 +405,21 @@ class Events
             return;
         }
 
-        // Clear cache
-        QUI\Cache\Manager::clear('package/quiqqer/frontendUsers');
-
+        self::migrateAccountSettings();
         RegistrationTransaction::setup();
         self::setRegistrarsDefaultSettings();
         self::setAuthenticatorsDefaultSettings();
         self::createProfileCategoryViewPermissions();
         self::checkUserMediaFolder();
+    }
+
+    /** A full setup seeds project defaults before it runs individual package setups. */
+    public static function migrateAccountSettings(): void
+    {
+        $Config = QUI::getPackage('quiqqer/frontend-users')->getConfig();
+        if ($Config !== null) {
+            AccountMenu::migrateProjectSettings($Config, QUI\Projects\Manager::getConfig());
+        }
     }
 
     /**
@@ -709,7 +716,7 @@ class Events
                     </permission>
         */
 
-        foreach (Utils::getProfileCategories() as $c) {
+        foreach (Utils::refreshProfileCategories() as $c) {
             foreach ($c['items'] as $setting) {
                 $permission = $permissionPrefix . $c['name'] . '.' . $setting['name'];
 

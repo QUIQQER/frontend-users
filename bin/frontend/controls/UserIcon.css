@@ -1,0 +1,81 @@
+.quiqqer-frontendUsers-userIcon {
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+:where(.quiqqer-account__trigger) {
+    --_account-glass: var(--qui-colors-gray-200, #bfc1c4);
+    --qui-btn-color: inherit;
+    --qui-btn-color--hover: inherit;
+    --qui-btn-bgColor: color-mix(in srgb, var(--_account-glass) 24%, transparent);
+    --qui-btn-bgColor--hover: color-mix(in srgb, var(--_account-glass) 38%, transparent);
+    --qui-btn-borderColor: color-mix(in srgb, currentColor 28%, transparent);
+    --qui-btn-borderColor--hover: color-mix(in srgb, currentColor 48%, transparent);
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--qui-account-trigger-size, 2.5rem);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--qui-btn-borderColor);
+    border-radius: 50%;
+    color: inherit;
+    background-color: var(--qui-btn-bgColor);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font: inherit;
+    cursor: pointer;
+}
+:where(.quiqqer-account__trigger:hover, .quiqqer-account__trigger:active) {
+    background-color: var(--qui-btn-bgColor--hover);
+    border-color: var(--qui-btn-borderColor--hover);
+}
+.quiqqer-account__trigger,
+.quiqqer-account__avatar { position: relative; }
+.quiqqer-account__trigger img,
+.quiqqer-account__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.quiqqer-account__trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.quiqqer-account-menu {
+    --qui-popover-width: 17rem;
+}
+.quiqqer-account__identity {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.5rem 0.625rem 0.875rem;
+    overflow-wrap: anywhere;
+}
+.quiqqer-account__avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--qui-colors-primary-contrast, var(--theme--qui-colors-primary-contrast, white));
+    background-color: var(--qui-colors-primary, var(--theme--qui-colors-primary, #244486));
+}
+.quiqqer-account__email { display: block; font-size: 0.9em; }
+.quiqqer-account-menu .quiqqer-account__login {
+    justify-content: center;
+    font-weight: 600;
+    color: var(--qui-btn-primary-color, white);
+    background-color: var(--qui-btn-primary-bg, #244486);
+}
+.quiqqer-account-menu .quiqqer-account__login:is(:hover, :focus-visible) {
+    color: var(--qui-btn-primary-color--hover, white);
+    background-color: var(--qui-btn-primary-bg--hover, #18346c);
+}
+.quiqqer-account-menu .qui-menu__action-group {
+    align-items: center;
+    padding: var(--_popover-item-padding);
+}

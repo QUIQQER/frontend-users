@@ -4,6 +4,7 @@
     <events>
         <event on="onPackageInstall" fire="\QUI\FrontendUsers\Events::onPackageInstall"/>
         <event on="onPackageSetup" fire="\QUI\FrontendUsers\Events::onPackageSetup"/>
+        <event on="onProjectSetupBegin" fire="\QUI\FrontendUsers\Events::migrateAccountSettings"/>
         <event on="onPackageConfigSave" fire="\QUI\FrontendUsers\RegistrationCaptcha::onPackageConfigSave"/>
 
         <event on="onUserCreate" fire="\QUI\FrontendUsers\Events::onUserCreate"/>

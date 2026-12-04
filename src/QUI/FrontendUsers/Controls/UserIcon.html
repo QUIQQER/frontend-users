@@ -1,24 +1,34 @@
-{if $ProfileSite}
-<noscript>
-    <a href="{$ProfileSite->getUrlRewritten()}">
-</noscript>
+{capture name=accountAvatar}
+    {if $avatarImageUrl}<img src="{$avatarImageUrl|escape:'html'}" alt="" width="200" height="200">
+    {elseif $avatarImageIcon}<span class="{$avatarImageIcon|escape:'html'}" aria-hidden="true"></span>
+    {else}<span class="quiqqer-frontendUsers-userIcon-letter">{$firstLetter|escape:'html'}</span>{/if}
+{/capture}
+<button type="button" class="btn btn-icon btn-rounded quiqqer-account__trigger quiqqer-frontendUsers-userIcon-icon"
+        data-name="account" data-menu-class="{$menuClass|escape:'html'}"
+        {if $authenticated || $guestMenu}aria-haspopup="menu" aria-expanded="false"{else}aria-haspopup="dialog"{/if}
+        {if $authenticated}
+        aria-label="{locale group='quiqqer/core' var='profile'} · {$accountName|escape:'html'}"
+        data-items="{$items|escape:'html'}"
+        {else}
+        aria-label="{locale group='quiqqer/frontend-users' var='account.signIn'}"
+        {if $loginHeaderCentered}data-login-header-centered{/if}
+        data-login-title="{$loginTitle|escape:'html'}"
+        data-login-intro="{$loginIntro|escape:'html'}"
+        data-registration-url="{$registrationUrl|escape:'html'}"
+        data-registration-style="{$registrationStyle|escape:'html'}"
+        {/if}>
+    {if $authenticated}{$smarty.capture.accountAvatar}
+    {else}<span class="fa fa-user-o" aria-hidden="true"></span>{/if}
+</button>
+{if $authenticated}
+<template data-name="account-header">
+    <div class="quiqqer-account__identity">
+        <span class="quiqqer-account__avatar" aria-hidden="true">{$smarty.capture.accountAvatar}</span>
+        <div><strong>{$accountName|escape:'html'}</strong>
+            {if $accountEmail}<span class="quiqqer-account__email text-muted">{$accountEmail|escape:'html'}</span>{/if}
+        </div>
+    </div>
+    <div role="separator"></div>
+</template>
 {/if}
-
-
-<div class="quiqqer-frontendUsers-userIcon-icon"
-     title="{$User->getName()}"
-     style="height: {$iconHeight}px; width: {$iconWidth}px;{if isset($avatarImageUrl)} background-image: url('{$avatarImageUrl}');{/if}"
->
-
-{if isset($avatarImageIcon)}
-<span class="{$avatarImageIcon}"></span>
-{elseif isset($firstLetter) && $firstLetter}
-<span class="quiqqer-frontendUsers-userIcon-letter" style="height: {$iconHeight}px; width: {$iconWidth}px; line-height: {$iconHeight}px;">{$firstLetter}</span>
-{/if}
-</div>
-
-{if $ProfileSite}
-<noscript>
-    </a>
-</noscript>
-{/if}
+{if $profileUrl}<noscript><a href="{$profileUrl|escape:'html'}">{locale group='quiqqer/frontend-users' var='profilebar.to_profile'}</a></noscript>{/if}
