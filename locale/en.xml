@@ -968,6 +968,9 @@ Available placeholders:
         <locale name="account.loginHeader.centered">
             <en><![CDATA[Center the logo, title and short text]]></en>
         </locale>
+        <locale name="account.loginHeader.logoMaxHeight">
+            <en><![CDATA[Maximum logo height (px)]]></en>
+        </locale>
         <locale name="account.loginHeader.title">
             <en><![CDATA[Title]]></en>
         </locale>

@@ -902,6 +902,9 @@ Dostępne znaczniki:
         <locale name="account.loginHeader.centered">
             <pl><![CDATA[Wyśrodkuj logo, tytuł i krótki tekst]]></pl>
         </locale>
+        <locale name="account.loginHeader.logoMaxHeight">
+            <pl><![CDATA[Maksymalna wysokość logo (px)]]></pl>
+        </locale>
         <locale name="account.loginHeader.title">
             <pl><![CDATA[Tytuł]]></pl>
         </locale>

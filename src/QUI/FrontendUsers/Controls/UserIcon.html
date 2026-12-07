@@ -12,6 +12,7 @@
         {else}
         aria-label="{locale group='quiqqer/frontend-users' var='account.signIn'}"
         {if $loginHeaderCentered}data-login-header-centered{/if}
+        {if $loginLogoMaxHeight > 0}data-login-logo-max-height="{$loginLogoMaxHeight}"{/if}
         data-login-title="{$loginTitle|escape:'html'}"
         data-login-intro="{$loginIntro|escape:'html'}"
         data-registration-url="{$registrationUrl|escape:'html'}"

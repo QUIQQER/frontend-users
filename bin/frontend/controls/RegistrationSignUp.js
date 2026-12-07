@@ -1111,7 +1111,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/RegistrationSignUp'
                 PasswordNext = this.getElm().getElement('[name="create-account"]'),
                 EmailField = this.getElm().getElement('[name="email"]'),
                 PasswordField = this.getElm().getElement(
-                    '.quiqqer-fu-registrationSignUp-email-passwordSection [name="password"]'
+                    '.quiqqer-fu-registrationSignUp-email-passwordSection [data-name="password"]'
                 );
 
             if (!EmailField) {
@@ -1311,7 +1311,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/RegistrationSignUp'
             }, {
                 duration: 250,
                 callback: function () {
-                    Section.getElement('[type="password"]').focus();
+                    Section.querySelector('[data-name="password"]').focus();
                 }
             });
         },
@@ -1421,7 +1421,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/RegistrationSignUp'
                 '.quiqqer-fu-registrationSignUp-email-passwordSection'
             );
 
-            const PasswordField = PasswordSection.getElement('[type="password"]');
+            const PasswordField = PasswordSection.querySelector('[data-name="password"]');
 
             if (PasswordField.value === '') {
                 event.stop();
@@ -1571,7 +1571,9 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/RegistrationSignUp'
          * password is filled out
          */
         $onMailPasswordClick: function () {
-            const PasswordInput = this.getElm().getElement('[name="password"]');
+            const PasswordInput = this.getElm().querySelector(
+                '.quiqqer-fu-registrationSignUp-email-passwordSection [data-name="password"]'
+            );
 
             if (PasswordInput) {
                 if (PasswordInput.value === '') {

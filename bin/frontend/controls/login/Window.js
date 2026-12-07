@@ -28,6 +28,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/login/Window', [
             maxWidth: 500,
             buttons: false,
             logo: false,
+            loginHeaderCentered: true,
             reload: true,
 
             ownRedirectOnLogin: false, // redirect function
@@ -46,6 +47,13 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/login/Window', [
                         this.setAttribute('autoResizeShrinkTolerance', 50);
                         this.getElm().classList.add('quiqqer-account-dialog', 'quiqqer-account-dialog--switching');
                         const content = this.getContent();
+                        content.toggleAttribute('data-account-logo', !!this.getAttribute('logo'));
+                        const logoMaxHeight = Number(this.getAttribute('loginLogoMaxHeight'));
+                        if (Number.isInteger(logoMaxHeight) && logoMaxHeight > 0) {
+                            content.style.setProperty('--qui-account-dialog-logo-max-height', logoMaxHeight + 'px');
+                        } else {
+                            content.style.removeProperty('--qui-account-dialog-logo-max-height');
+                        }
                         content.dataset.accountOpening = this.getAttribute('registrationUrl')
                             ? (this.getAttribute('registrationStyle') === 'button' ? 'button' : 'footer')
                             : 'form';
@@ -234,9 +242,18 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/login/Window', [
                 }
             });
 
-            return () => {
+            const finishOpening = () => {
                 delete content.dataset.accountOpening;
                 settleResize();
+            };
+
+            return () => {
+                const logo = content.querySelector('.quiqqer-frontendUsers-loginWindow-logo');
+                if (logo && !logo.complete) {
+                    logo.decode().then(finishOpening, finishOpening);
+                } else {
+                    finishOpening();
+                }
             };
         }
     });
