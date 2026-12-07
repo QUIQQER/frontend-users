@@ -57,9 +57,27 @@ Extensions can listen for the bubbling `quiqqer-account-menu` event and contribu
 
 ## Template integration
 
-Render `QUI\FrontendUsers\Controls\UserIcon` outside shared navigation HTML caches. The initial HTML response then includes the current session's identity and permitted menu entries. A JavaScript-only instance created with `new UserIcon(options).inject(container)` fetches the server-rendered view once when inserted. The server selects its independent menu from the project's account settings. The first menu click uses the entries already present.
+Render the account icon directly in Smarty:
 
-The PHP control accepts `registrationMode` (`auto`, `manual`, `hidden`), `registrationSites` (targets by language), `registrationPlacement` (`dropdown`, `dialog`), `registrationStyle` (`footer`, `button`) and `menuId`. Use `menuClass` to style a menu instance and `--qui-account-trigger-size` to size the fallback trigger.
+```smarty
+{control control="QUI\FrontendUsers\Controls\UserIcon"}
+```
+
+The equivalent call in PHP is:
+
+```php
+echo (new \QUI\FrontendUsers\Controls\UserIcon())->create();
+```
+
+In the Smarty example, `{control}` passes the template's `$Project` to the account icon. In the PHP example, `UserIcon` gets the current request's project from `QUI::getRewrite()->getProject()`. To use a specific project in PHP, pass `['Project' => $Project]` to the constructor.
+
+Render the icon outside any shared navigation HTML cache. Its HTML includes the current session's identity and permitted menu entries.
+
+A JavaScript-only instance created with `new UserIcon(options).inject(container)` fetches the server-rendered view once when inserted. The server selects its independent menu from the project's account settings. The first menu click uses the entries already present.
+
+The PHP control accepts `registrationMode` (`auto`, `manual`, `hidden`), `registrationSites` (targets by language), `registrationPlacement` (`dropdown`, `dialog`), `registrationStyle` (`footer`, `button`) and `menuId`.
+
+The optional `menuClass` adds a CSS class to the popover panel that contains the menu entries. For example, Template Presentation uses `header-bar__account-menu` to adjust the panel's distance from the header button. Use `--qui-account-trigger-size` to size the fallback trigger.
 
 A template can reserve extra opening height for additional sign-in methods such as social login. Each variant can have its own value at the template's breakpoint. These example lengths include dialog padding:
 
