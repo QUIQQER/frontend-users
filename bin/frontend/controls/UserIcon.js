@@ -112,7 +112,7 @@ define('package/quiqqer/frontend-users/bin/frontend/controls/UserIcon', [
                             titleCloseButton: false,
                             resizable: false,
                             maxHeight: false,
-                            maxWidth: 420,
+                            maxWidth: 440,
                             closeButtonText: Locale.get('quiqqer/core', 'close'),
                             registrationUrl: dropdown ? '' : button.dataset.registrationUrl,
                             registrationStyle: button.dataset.registrationStyle,

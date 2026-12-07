@@ -47,11 +47,13 @@
     overflow: hidden;
 }
 .quiqqer-account-dialog .qui-window-popup-content {
-    --_account-padding: clamp(1rem, 5vw, 1.75rem);
+    --_account-padding-block: clamp(1rem, 5vw, 1.75rem);
+    --_account-padding-inline: var(--qui-account-dialog-padding-inline, clamp(1rem, 6vw, 2.5rem));
     --_account-header-gap: 2rem;
     --_account-logo-space: 0px;
-    --_account-opening-height: var(--qui-account-dialog-opening-height-form, calc(26.75rem + 2 * var(--_account-padding)));
-    padding: var(--_account-padding);
+    --_account-opening-height: var(--qui-account-dialog-opening-height-form, calc(26.75rem + 2 * var(--_account-padding-block)));
+    padding-block: var(--_account-padding-block);
+    padding-inline: var(--_account-padding-inline);
     text-align: start;
 }
 .quiqqer-account-dialog [data-account-logo] {
@@ -69,10 +71,10 @@
     flex-grow: 1;
 }
 .quiqqer-account-dialog [data-account-opening="footer"] {
-    --_account-opening-height: var(--qui-account-dialog-opening-height-footer, calc(31.125rem + var(--_account-padding)));
+    --_account-opening-height: var(--qui-account-dialog-opening-height-footer, calc(31.125rem + var(--_account-padding-block)));
 }
 .quiqqer-account-dialog [data-account-opening="button"] {
-    --_account-opening-height: var(--qui-account-dialog-opening-height-button, calc(34.25rem + 2 * var(--_account-padding)));
+    --_account-opening-height: var(--qui-account-dialog-opening-height-button, calc(34.25rem + 2 * var(--_account-padding-block)));
 }
 .quiqqer-account-dialog .quiqqer-frontendUsers-loginWindow-close {
     color: inherit;
@@ -107,7 +109,7 @@
     width: 100%;
 }
 .quiqqer-account-dialog__registration {
-    margin: 1rem calc(-1 * var(--_account-padding)) calc(-1 * var(--_account-padding));
+    margin: 1rem calc(-1 * var(--_account-padding-inline)) calc(-1 * var(--_account-padding-block));
     padding: 1rem;
     text-align: center;
     background: color-mix(in srgb, currentColor 5%, transparent);
