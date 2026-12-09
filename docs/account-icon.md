@@ -20,7 +20,7 @@ Guests can use the account icon to sign in or register. Signed-in users see thei
 
 With a valid target, **In the dropdown** (default) shows **Sign in** and **Register**. **In the login window** opens the dialog immediately and shows **Create account** as a footer link or a prominent button. With a missing or inaccessible target, the icon opens the dialog with sign-in only.
 
-Under **Account icon login dialog**, editors can center the logo, title and short text together. The default alignment is left. The title and short text can be set for each language. An empty field uses that language's default text. Available sign-in methods come from the login control.
+Under **Account icon login dialog**, the logo, title and short text are centered by default. Clear the centering checkbox to align them to the start. The maximum logo height defaults to 64 pixels. Smaller images keep their natural size. The title and short text can be set for each language. An empty field uses that language's default text. Available sign-in methods come from the login control.
 
 ## Account menu shortcuts
 
@@ -57,9 +57,27 @@ Extensions can listen for the bubbling `quiqqer-account-menu` event and contribu
 
 ## Template integration
 
-Render `QUI\FrontendUsers\Controls\UserIcon` outside shared navigation HTML caches. The initial HTML response then includes the current session's identity and permitted menu entries. A JavaScript-only instance created with `new UserIcon(options).inject(container)` fetches the server-rendered view once when inserted. The server selects its independent menu from the project's account settings. The first menu click uses the entries already present.
+Render the account icon directly in Smarty:
 
-The PHP control accepts `registrationMode` (`auto`, `manual`, `hidden`), `registrationSites` (targets by language), `registrationPlacement` (`dropdown`, `dialog`), `registrationStyle` (`footer`, `button`) and `menuId`. Use `menuClass` to style a menu instance and `--qui-account-trigger-size` to size the fallback trigger.
+```smarty
+{control control="QUI\FrontendUsers\Controls\UserIcon"}
+```
+
+The equivalent call in PHP is:
+
+```php
+echo (new \QUI\FrontendUsers\Controls\UserIcon())->create();
+```
+
+In the Smarty example, `{control}` passes the template's `$Project` to the account icon. In the PHP example, `UserIcon` gets the current request's project from `QUI::getRewrite()->getProject()`. To use a specific project in PHP, pass `['Project' => $Project]` to the constructor.
+
+Render the icon outside any shared navigation HTML cache. Its HTML includes the current session's identity and permitted menu entries.
+
+A JavaScript-only instance created with `new UserIcon(options).inject(container)` fetches the server-rendered view once when inserted. The server selects its independent menu from the project's account settings. The first menu click uses the entries already present.
+
+The PHP control accepts `registrationMode` (`auto`, `manual`, `hidden`), `registrationSites` (targets by language), `registrationPlacement` (`dropdown`, `dialog`), `registrationStyle` (`footer`, `button`) and `menuId`.
+
+The optional `menuClass` adds a CSS class to the popover panel that contains the menu entries. For example, Template Presentation uses `header-bar__account-menu` to adjust the panel's distance from the header button. Use `--qui-account-trigger-size` to size the fallback trigger.
 
 A template can reserve extra opening height for additional sign-in methods such as social login. Each variant can have its own value at the template's breakpoint. These example lengths include dialog padding:
 
@@ -79,4 +97,4 @@ A template can reserve extra opening height for additional sign-in methods such 
 }
 ```
 
-The viewport caps the dialog height. Once the form loads, and when switching to password reset or back, the account dialog keeps up to 50 CSS pixels of spare height. Larger decreases shrink the dialog to fit. Additional content can make it grow.
+The opening heights above include the original 32 px logo and 1 rem spacing below the logo and header. The dialog adjusts them before opening for the project's maximum logo height and the current header spacing. A dialog without a logo omits both the image and its bottom margin. The viewport caps the dialog height. Once the form and logo load, and when switching to password reset or back, the account dialog keeps up to 50 CSS pixels of spare height. Larger decreases shrink the dialog to fit. Additional content can make it grow.

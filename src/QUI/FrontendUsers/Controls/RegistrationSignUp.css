@@ -120,7 +120,8 @@
     position: relative;
 }
 
-.quiqqer-fu-registrationSignUp-registration-email label {
+.quiqqer-fu-registrationSignUp-registration-email label,
+.quiqqer-fu-registrationSignUp-password {
     display: block;
     margin: 0.5rem auto;
     position: relative;
@@ -128,7 +129,7 @@
     width: 100%;
 }
 
-.quiqqer-fu-registrationSignUp-registration-email label .icon {
+.quiqqer-fu-registrationSignUp-registration-email .icon {
     align-items: center;
     display: flex;
     height: 100%;
@@ -137,21 +138,26 @@
     width: 30px;
 }
 
-.quiqqer-fu-registrationSignUp-registration-email label .label {
+.quiqqer-fu-registrationSignUp-registration-email .label {
     display: block;
     padding: 0.25rem 0;
     text-align: left;
     width: 100%;
 }
 
-.quiqqer-fu-registrationSignUp-registration-email label .field {
+.quiqqer-fu-registrationSignUp-registration-email .field {
     display: block;
     position: relative;
 }
 
-.quiqqer-fu-registrationSignUp-registration-email label input {
+.quiqqer-fu-registrationSignUp-registration-email label input,
+.quiqqer-fu-registrationSignUp-password input {
     width: 100%;
     padding-left: 30px;
+}
+
+.quiqqer-fu-registrationSignUp-password > label.label {
+    margin: 0;
 }
 
 .quiqqer-fu-registrationSignUp-registration-redirect {

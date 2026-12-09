@@ -180,15 +180,19 @@
 
                         {if $passwordInput !== 'none'}
                             <section class="quiqqer-fu-registrationSignUp-email-passwordSection">
-                                <label>
-                                    <span class="label">
+                                <div class="quiqqer-fu-registrationSignUp-password">
+                                    <label class="label" for="{$passwordId|escape:'html'}">
                                         {locale group="quiqqer/frontend-users" var="control.registration.sign.up.password.title"}
-                                    </span>
-                                    <span class="field">
-                                    <span class="icon fa fa-key"></span>
-                                        <input type="password" name="password" required autocomplete="off"/>
-                                    </span>
-                                </label>
+                                    </label>
+                                    <div class="field quiqqer-password-field">
+                                        <span class="icon fa fa-key" aria-hidden="true"></span>
+                                        <input id="{$passwordId|escape:'html'}" type="password" name="password"
+                                               data-name="password" required autocomplete="off"/>
+                                        {if $passwordToggleTemplate}
+                                            {include file=$passwordToggleTemplate}
+                                        {/if}
+                                    </div>
+                                </div>
 
                                 <div class="quiqqer-fu-registrationSignUp-email-buttons">
                                     <button type="submit" name="create-account" class="quiqqer-frontend-social-button btn btn-primary">

@@ -902,6 +902,9 @@ Paramètres de substitution disponibles :
         <locale name="account.loginHeader.centered">
             <fr><![CDATA[Centrer le logo, le titre et le texte court]]></fr>
         </locale>
+        <locale name="account.loginHeader.logoMaxHeight">
+            <fr><![CDATA[Hauteur maximale du logo (px)]]></fr>
+        </locale>
         <locale name="account.loginHeader.title">
             <fr><![CDATA[Titre]]></fr>
         </locale>

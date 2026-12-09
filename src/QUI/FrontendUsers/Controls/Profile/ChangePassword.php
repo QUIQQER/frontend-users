@@ -40,9 +40,17 @@ class ChangePassword extends AbstractProfileControl
     public function getBody(): string
     {
         $Engine = QUI::getTemplateManager()->getEngine();
+        $passwordToggleTemplate = LIB_DIR . 'templates/passwordVisibilityToggle.html';
 
         $Engine->assign([
-            'User' => QUI::getUserBySession()
+            'User' => QUI::getUserBySession(),
+            'passwordIdPrefix' => 'quiqqer-profile-password-' . bin2hex(random_bytes(8)),
+            'passwordToggleTemplate' => is_file($passwordToggleTemplate) ? $passwordToggleTemplate : null,
+            'passwordFields' => [
+                'passwordOld' => 'profile.changepassword.label.password_old',
+                'passwordNew' => 'profile.changepassword.label.password_new',
+                'passwordNewConfirm' => 'profile.changepassword.label.password_new_confirm'
+            ]
         ]);
 
         return $Engine->fetch(QUI\FrontendUsers\Utils::getRequiredTemplateFile($this));

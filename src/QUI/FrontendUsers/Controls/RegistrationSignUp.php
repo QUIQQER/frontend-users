@@ -304,6 +304,8 @@ class RegistrationSignUp extends QUI\Control
             $this->setJavaScriptControlOption('submitregistrar', $_GET['submitregistrar']);
         }
 
+        $passwordToggleTemplate = LIB_DIR . 'templates/passwordVisibilityToggle.html';
+
         $Engine->assign([
             'this' => $this,
             'Registrars' => $Registrars,
@@ -318,6 +320,8 @@ class RegistrationSignUp extends QUI\Control
             'showContent' => !$msgSuccess && !$msgError,
             'fullnameInput' => $registrationSettings['fullnameInput'],
             'passwordInput' => $registrationSettings['passwordInput'],
+            'passwordId' => 'quiqqer-signup-password-' . bin2hex(random_bytes(8)),
+            'passwordToggleTemplate' => is_file($passwordToggleTemplate) ? $passwordToggleTemplate : null,
             'valueEmail' => $valueEmail,
             'showResendActivationLink' => $showResendActivationLink,
             'showLoginButton' => $showLoginButton,

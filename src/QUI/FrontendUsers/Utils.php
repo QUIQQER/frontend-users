@@ -494,25 +494,23 @@ class Utils
         null | QUI\Projects\Project $Project = null
     ): array {
         try {
+            $Project ??= QUI::getRewrite()->getProject();
+
             if ($Project === null) {
-                $Project = QUI::getRewrite()->getProject();
+                return [];
             }
 
-            $ids = $Project?->getSitesIds([
+            $ids = $Project->getSitesIds([
                 'where' => [
                     'type' => 'quiqqer/frontend-users:types/profile'
                 ],
                 'limit' => 1
-            ]) ?? [];
+            ]);
 
             if (!isset($ids[0])) {
-                $Site = $Project?->firstChild();
+                $Site = $Project->firstChild();
             } else {
-                $Site = $Project?->get($ids[0]['id']);
-            }
-
-            if ($Site === null) {
-                return [];
+                $Site = $Project->get($ids[0]['id']);
             }
 
             $url = $Site->getUrlRewritten();

@@ -50,15 +50,19 @@ class ControlRenderingTest extends DatabaseTestCase
         self::replaceSessionUser(QUI::getUsers()->getNobody());
         $Project = $this->createStub(QUI\Projects\Project::class);
         $Project->method('getLang')->willReturn('de');
-        $Project->method('getConfig')->willReturnMap([
-            ['frontendUsers.account.loginHeaderCentered', '1'],
-            ['frontendUsers.account.loginTitle', '{"de":"Hallo <Anna>","en":"Welcome"}'],
-            ['frontendUsers.account.loginIntro', '{"en":"English only"}']
-        ]);
+        $settings = [
+            'frontendUsers.account.loginLogoMaxHeight' => '48',
+            'frontendUsers.account.loginTitle' => '{"de":"Hallo <Anna>","en":"Welcome"}',
+            'frontendUsers.account.loginIntro' => '{"en":"English only"}'
+        ];
+        $Project->method('getConfig')->willReturnCallback(
+            static fn ($key = false) => $key === false ? $settings : ($settings[$key] ?? false)
+        );
         $Icon = new UserIcon(['Project' => $Project, 'registrationMode' => 'hidden']);
         $html = $Icon->getBody();
 
         self::assertStringContainsString('data-login-header-centered', $html);
+        self::assertStringContainsString('data-login-logo-max-height="48"', $html);
         self::assertStringContainsString('data-login-title="Hallo &lt;Anna&gt;"', $html);
         self::assertStringContainsString('data-login-intro=""', $html);
     }

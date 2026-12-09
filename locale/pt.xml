@@ -902,6 +902,9 @@ Marcadores disponíveis:
         <locale name="account.loginHeader.centered">
             <pt><![CDATA[Centrar o logótipo, o título e o texto curto]]></pt>
         </locale>
+        <locale name="account.loginHeader.logoMaxHeight">
+            <pt><![CDATA[Altura máxima do logótipo (px)]]></pt>
+        </locale>
         <locale name="account.loginHeader.title">
             <pt><![CDATA[Título]]></pt>
         </locale>

@@ -24,7 +24,19 @@ All keys below belong to `frontendUsers.account.`. Customer accounts alone do no
 | A specific entry page, such as a choice between business and personal accounts | Choose `registrationMode=manual`. Use the page picker for each language. Over MCP, store its internal site link (for example, `index.php?id=17&project=shop&lang=en`) under the corresponding language code in `registrationSites`. Keep existing entries for other languages. |
 | Sign-in for invited members | Use `registrationMode=hidden` when the brief calls for sign-in only. Clicking the icon opens the login dialog. Registration page access is controlled separately. |
 
-Without a valid guest target in the current language, the icon opens the login dialog directly. If public sign-up is required in that language, check the page type, publication status and guest access. Create the missing page or select the intended entry page, then follow the link as a guest. If registration should appear **inside** that dialog, set `registrationPlacement=dialog` and choose `registrationStyle=footer` (default link) or `button`. The **Account icon login dialog** section also provides per-language title and introductory text, plus optional centering.
+Without a valid guest target in the current language, the icon opens the login dialog directly. If public sign-up is required in that language, check the page type, publication status and guest access. Create the missing page or select the intended entry page, then follow the link as a guest. If registration should appear **inside** that dialog, set `registrationPlacement=dialog` and choose `registrationStyle=footer` (default link) or `button`.
+
+## Configure the account icon login dialog
+
+Open **Project settings → User account → Account icon login dialog**. The settings below use the `frontendUsers.account.` prefix.
+
+| Setting | How to configure it |
+|---|---|
+| `loginHeaderCentered` | Defaults to `true` and centers the project logo, title and introduction. Clear the checkbox to align the header to the start. An existing project with a saved value of `false` keeps that alignment until you change it. |
+| `loginLogoMaxHeight` | Enter a positive whole number in pixels. The default is **64 px**. Smaller images keep their natural size. |
+| `loginTitle` and `loginIntro` | Set the title and introduction for each project language. Each empty field uses its translated default. When updating a language map through MCP, preserve entries for the other languages. |
+
+The dialog reserves space for the configured logo height and the gap between the introduction and the form as it opens. If the project has no logo, it omits the image space. To preview a change, open the account icon as a guest and choose **Sign in** if the guest menu appears.
 
 ## Choose the signed-in menu
 
