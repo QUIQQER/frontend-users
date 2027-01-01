@@ -1577,7 +1577,7 @@ The deletion of your user account on [host] was requested on [date]. Open the fo
 <en><![CDATA[Cancel]]></en>
         </locale>
         <locale name="control.registration.sign.up.message.between" html="true">
-<en><![CDATA[<p>or you use your email account for registration</p>]]></en>
+<en><![CDATA[<p>or register with your email address</p>]]></en>
         </locale>
         <locale name="control.registration.sign.up.title" html="true">
 <en><![CDATA[<h2>Create an Account</h2>]]></en>
